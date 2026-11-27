@@ -615,3 +615,12 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 .check { position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 300; max-width: 30rem; margin-inline: auto; padding: 1rem 1.125rem; background: #fff; color: #111; border: 2px solid #111; border-radius: 8px; font: 15px/1.5 system-ui, sans-serif; }
 .check b { display: block; margin-bottom: .375rem; }
 .check ul { margin: 0; padding-left: 1.125rem; }
+
+/* ----- Question pages: a short answer in display type, then plain reading text and quotations ----- */
+.qa.plain dd { font-family: var(--body); font-weight: 400; font-size: inherit; line-height: inherit; max-width: 40rem; text-wrap: pretty; }
+.qa.plain dd p { margin: 0 0 1.25rem; }
+.qa.plain dd p:last-child { margin-bottom: 0; }
+.qa.plain dd .lead { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.32; text-wrap: balance; margin-bottom: 1.5rem; }
+.qa.plain blockquote { margin: 1.75rem 0; padding: clamp(1.25rem, 3vw, 2rem); background: var(--wash-cream); border-radius: var(--r); font-style: italic; }
+.qa.plain blockquote cite, .qa.plain .refs { display: block; font-style: normal; font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--evergreen); }
+.qa.plain blockquote cite { margin-top: 1rem; }
