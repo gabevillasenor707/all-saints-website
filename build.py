@@ -66,7 +66,7 @@ def build():
             raise SystemExit('%s: unfilled placeholders %s' % (name, sorted(set(left))))
         with io.open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(html)
-    for asset in ('styles.css', 'site.js'):
+    for asset in ('styles.css', 'site.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest'):
         shutil.copyfile(os.path.join(SRC, asset), os.path.join(OUT, asset))
     shutil.copytree(os.path.join(SRC, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
     # Files a public site needs: a list of pages for search engines, a welcome to crawlers, and the domain name.

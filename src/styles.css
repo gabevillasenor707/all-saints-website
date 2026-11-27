@@ -572,3 +572,14 @@ footer { background: none; color: var(--ink); padding: 0 clamp(.75rem, 2vw, 1.5r
 .form-hint { margin: .5rem 0 0; font-size: 1.0625rem; color: #55504a; }
 
 .soon { display: block; font-style: italic; color: var(--evergreen); font-size: 1.0625rem; }
+
+/* ---------- Opening on phones and tablets ---------- */
+/* The page stacks the photograph above the words at these widths, so the opening does too:
+   a tall frame of changing pictures, the three words beneath it, then the frame fills the screen. */
+@media (max-width: 62rem) {
+  .intro-stage { flex-direction: column; align-items: center; gap: clamp(1.25rem, 3.5vh, 2.25rem); }
+  .intro-slot { order: -1; width: min(72vw, 22rem, 38vh); }
+  .intro-words { min-width: min(72vw, 22rem, 38vh); font-size: clamp(2.5rem, 12vw, 3.75rem); line-height: 1.04; }
+  .intro-name img { height: min(44vh, 22rem); }
+  .intro-skip { right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
