@@ -1,0 +1,51 @@
+<!-- title: Contact | All Saints Presbyterian | page: contact -->
+<main id="top">
+
+  <section class="title-page inner">
+    <div class="hero-copy">
+      <span class="caps">Contact</span>
+      <h1>We would be glad to hear from you.</h1>
+      <p>Ask a question, tell us you are coming, or ask to speak with an elder.</p>
+    </div>
+    <div class="hero-photo">
+      <img src="{{PHOTO_STREET}}" alt="The front of the church seen from California Street under a clear blue sky." style="object-position:50% 55%">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap contact-grid">
+      <form id="contact-form" novalidate data-reveal data-to="gabriel.v@jvillechurch.org" action="mailto:gabriel.v@jvillechurch.org" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <span class="error" id="name-error"></span>
+        </div>
+        <div class="field">
+          <label for="email">Your email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-describedby="email-error">
+          <span class="error" id="email-error"></span>
+        </div>
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+          <span class="error" id="message-error"></span>
+        </div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status"></p>
+        <p class="form-hint">Sending opens your own email app with your message ready to go.</p>
+      </form>
+
+      <dl class="facts" style="grid-template-columns:1fr">
+        <div class="fact" data-reveal>
+          <dt class="caps">Gather</dt>
+          <dd><b>The Lord&rsquo;s Day, 10:30 a.m.</b>The Historic Presbyterian Church, 405 E California St, Jacksonville, OR 97530. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=405+E+California+St%2C+Jacksonville%2C+OR+97530">Get directions</a></dd>
+        </div>
+        <div class="fact" data-reveal>
+          <dt class="caps">Reach us directly</dt>
+          <dd><b>Gabriel Villase&ntilde;or, Lead Pastor</b><a href="mailto:gabriel.v@jvillechurch.org">gabriel.v@jvillechurch.org</a><br><a href="tel:+15416303974">541-630-3974</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
