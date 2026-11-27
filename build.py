@@ -8,6 +8,8 @@ import os
 import re
 import shutil
 
+import schema
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 OUT = os.path.join(HERE, 'site')
@@ -19,14 +21,7 @@ PHOTOS = {
     'PHOTO_STREET': 'assets/photos/street.jpg',
     'PHOTO_SANCTUARY': 'assets/photos/sanctuary.jpg',
 }
-SITE = 'https://oregonallsaintschurch.org'
-# Facts search engines can read. Only details the church has confirmed.
-STRUCTURED = '''<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Church", "@id": "https://oregonallsaintschurch.org/#church",
- "name": "All Saints Presbyterian", "url": "https://oregonallsaintschurch.org/",
- "address": {"@type": "PostalAddress", "streetAddress": "405 E California St", "addressLocality": "Jacksonville", "addressRegion": "OR", "postalCode": "97530", "addressCountry": "US"}}
-</script>
-'''
+SITE = schema.SITE
 REPLAY = '<button type="button" id="replay">Replay opening</button>'
 NAV = ('visit', 'beliefs', 'about', 'contact', 'leadership', 'history', 'worship')
 ABOUT_GROUP = ('about', 'beliefs', 'leadership', 'history', 'worship')
@@ -55,7 +50,7 @@ def build():
         path = '' if name == 'index.html' else name
         html = html.replace('{{canonical}}', SITE + '/' + path)
         html = html.replace('{{og-description}}', '<meta property="og:description" content="%s">\n' % description if description else '')
-        html = html.replace('{{structured}}', STRUCTURED if page == 'home' else '')
+        html = html.replace('{{structured}}', schema.script(page, SITE + '/' + path, title, description))
         if page != 'notfound':
             listed.append(SITE + '/' + path)
         html = html.replace('{{description}}', '<meta name="description" content="%s">\n' % description if description else '')
