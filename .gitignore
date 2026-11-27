@@ -2,3 +2,5 @@ site/
 __pycache__/
 # Early design drafts: kept on this computer, not part of the public site
 mockups/
+# Design checker settings: local tooling, not part of the site
+.impeccable/

@@ -583,3 +583,21 @@ footer { background: none; color: var(--ink); padding: 0 clamp(.75rem, 2vw, 1.5r
   .intro-name img { height: min(44vh, 22rem); }
   .intro-skip { right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); }
 }
+
+/* ---------- Order of worship on phones: always compact, and short enough to pin on a real phone ---------- */
+/* Heights use the smallest screen height (svh), which is what is left when the phone's browser bars are showing. */
+@media (max-width: 62rem) {
+  .liturgy-track.js .liturgy { top: 8rem; gap: .75rem; padding: 1rem 1.125rem 1.125rem; }
+  .liturgy-track.js .liturgy .caps { margin-bottom: .25rem; }
+  .liturgy-track.js .order { display: flex; gap: .375rem; }
+  .liturgy-track.js .order li { flex: 1; }
+  .liturgy-track.js .order button { position: relative; height: 2.75rem; padding: 0; font-size: 0; opacity: 1; }
+  .liturgy-track.js .order button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; border-radius: 3px; background: var(--ink); opacity: .22; }
+  .liturgy-track.js .order button.on::before { opacity: 1; background: var(--evergreen); }
+  .liturgy-track.js .order button.on::after { content: none; }
+  .liturgy-track.js .liturgy-side { gap: .75rem; grid-template-rows: auto auto; }
+  .liturgy-track.js .stack { min-height: 0; height: clamp(7.5rem, 24vh, 15rem); height: clamp(7.5rem, 24svh, 15rem); }
+  .liturgy-track.js .moment { min-height: clamp(6.5rem, 17vh, 12rem); min-height: clamp(6.5rem, 17svh, 12rem); padding: 1rem 1.125rem; }
+  .liturgy-track.js .moment b { font-size: 1.625rem; }
+  .liturgy-track.js .moment span { font-size: 1.0625rem; line-height: 1.45; }
+}

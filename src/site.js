@@ -74,7 +74,7 @@
       note.textContent = buttons[i].dataset.note;
     };
     if (track.classList.contains('liturgy-track')) {
-      track.classList.add('pinned');
+      track.classList.add('js', 'pinned');
       // How far the page can scroll while the panel stays pinned, and where that stretch begins.
       var geometry = function () {
         var top = parseFloat(getComputedStyle(box).top) || 0;
@@ -91,23 +91,42 @@
       // Sit the pinned panel in the middle of the space under the header when there is room.
       // Pin only when the whole panel fits under the header (it will not at very large text sizes);
       // otherwise leave it as an ordinary block whose lines are chosen by tapping.
+      // On a phone the visible height changes as the browser's bars slide away. Measure the smallest
+      // height the screen will have (100svh), so the panel is judged against the worst case and
+      // does not flip between pinned and unpinned while someone scrolls.
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+      document.body.appendChild(probe);
+      var screenHeight = function () { return probe.offsetHeight || window.innerHeight; };
       var centre = function () {
         box.style.top = '';
         track.classList.add('pinned');
         var floor = parseFloat(getComputedStyle(box).top) || 0;
-        var free = window.innerHeight - floor - box.offsetHeight;
+        var free = screenHeight() - floor - box.offsetHeight;
         if (free < 0) { track.classList.remove('pinned'); return; }
         box.style.top = Math.round(floor + free / 2) + 'px';
       };
+      // If the panel cannot pin, it still moves: it steps through the parts by itself while on screen.
+      var onScreen = false, touched = false;
+      new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
+      setInterval(function () {
+        if (motion && onScreen && !touched && !track.classList.contains('pinned')) show((current + 1) % buttons.length);
+      }, 3000);
+      var lastWidth = window.innerWidth;
       window.addEventListener('load', function () { centre(); update(); });
       window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', function () { centre(); update(); });
+      window.addEventListener('resize', function () {
+        // A phone fires resize when its address bar hides; only re-measure when the width really changes.
+        if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; centre(); }
+        update();
+      });
+      window.addEventListener('orientationchange', function () { setTimeout(function () { centre(); update(); }, 250); });
       centre();
       update();
       // Choosing a line moves the page to that line's place in the scroll.
       buttons.forEach(function (b, i) {
         b.addEventListener('click', function () {
-          if (!track.classList.contains('pinned')) { show(i); return; }
+          if (!track.classList.contains('pinned')) { touched = true; show(i); return; }
           var g = geometry();
           window.scrollTo({ top: g.start + (i + 0.5) / buttons.length * g.span, behavior: motion ? 'smooth' : 'auto' });
         });
