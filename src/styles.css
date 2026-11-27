@@ -601,3 +601,6 @@ footer { background: none; color: var(--ink); padding: 0 clamp(.75rem, 2vw, 1.5r
   .liturgy-track.js .moment b { font-size: 1.625rem; }
   .liturgy-track.js .moment span { font-size: 1.0625rem; line-height: 1.45; }
 }
+
+.foot-base a { text-underline-offset: 4px; }
+.foot-base a:hover { text-decoration-color: var(--gold); }
