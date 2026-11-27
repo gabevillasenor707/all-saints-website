@@ -17,12 +17,21 @@
   // Decide before first paint whether motion and the homepage opening run, so nothing flashes.
   (function () {
     var d = document.documentElement;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    d.classList.add('motion');
+    if (!('IntersectionObserver' in window)) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Adding ?intro to the address plays the opening even on a device set to reduce motion.
+    var asked = /[?&]intro\b/.test(location.search);
+    if (!calm) d.classList.add('motion');
     if (d.dataset.page !== 'home') return;
-    var seen = false;
-    try { seen = sessionStorage.getItem('as-intro') === '1'; } catch (e) {}
-    if (!seen) d.classList.add('intro-on');
+    // Play on every fresh arrival at the homepage, but not when coming back to it from another page of this site.
+    // A refresh counts as a fresh arrival.
+    var internal = false;
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var refreshed = !!nav && nav.type === 'reload';
+      internal = !refreshed && !!document.referrer && new URL(document.referrer).origin === location.origin;
+    } catch (e) {}
+    if (asked || (!calm && !internal)) d.classList.add('intro-on');
   })();
   setTimeout(function () {
     if (!window.siteReady) document.documentElement.classList.remove('motion', 'intro-on');
