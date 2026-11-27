@@ -18,7 +18,12 @@
   var intro = document.getElementById('intro');
   if (intro) {
     var timers = [];
-    var skipEvents = ['click', 'keydown', 'wheel', 'touchmove'];
+    // A tap, a key or a mouse wheel skips it. Finger movement does not: on a phone the pull that
+    // refreshes the page is still under way when the new page starts, and it was cancelling the opening.
+    var skipEvents = ['click', 'keydown', 'wheel'];
+    // On a device set to reduce motion the opening still plays, but only by fading: nothing slides or grows.
+    // Adding ?intro to the address plays the full version there.
+    var calm = root.classList.contains('calm') && !/[?&]intro\b/.test(location.search);
     var finish = function () {
       timers.forEach(clearTimeout); timers = [];
       try { sessionStorage.setItem('as-intro', '1'); } catch (e) {}
@@ -38,15 +43,22 @@
         pics.forEach(function (p, n) { p.classList.toggle('on', n === i); });
       };
       var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
-      at(100, function () { step(0); });
-      at(550, function () { step(1); });
-      at(1000, function () { step(2); });
-      at(1500, function () {
-        intro.classList.add('expanded');
-        frame.style.cssText = 'left:0;top:0;width:' + window.innerWidth + 'px;height:' + window.innerHeight + 'px';
-      });
-      at(2900, function () { intro.classList.add('leaving'); });
-      at(3400, finish);
+      var fill = function () {
+        frame.style.left = '0'; frame.style.top = '0';
+        frame.style.width = window.innerWidth + 'px'; frame.style.height = window.innerHeight + 'px';
+      };
+      if (calm) {
+        at(100, function () { step(0); words[1].classList.add('on'); words[2].classList.add('on'); pics.forEach(function (p, n) { p.classList.toggle('on', n === 2); }); });
+        at(1500, function () { frame.style.opacity = '0'; });
+        at(1900, function () { intro.classList.add('expanded'); fill(); frame.style.opacity = '1'; });
+      } else {
+        at(100, function () { step(0); });
+        at(550, function () { step(1); });
+        at(1000, function () { step(2); });
+        at(1500, function () { intro.classList.add('expanded'); fill(); });
+      }
+      at(calm ? 3300 : 2900, function () { intro.classList.add('leaving'); });
+      at(calm ? 3800 : 3400, finish);
       skipEvents.forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
     }
   }
@@ -110,7 +122,7 @@
       var onScreen = false, touched = false;
       new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }, { threshold: 0.35 }).observe(box);
       setInterval(function () {
-        if (motion && onScreen && !touched && !track.classList.contains('pinned')) show((current + 1) % buttons.length);
+        if (onScreen && !touched && !track.classList.contains('pinned')) show((current + 1) % buttons.length);
       }, 3000);
       var lastWidth = window.innerWidth;
       window.addEventListener('load', function () { centre(); update(); });
@@ -149,6 +161,32 @@
     group.addEventListener('focusout', function (e) { if (!group.contains(e.relatedTarget)) set(false); });
     document.addEventListener('click', function (e) { if (!group.contains(e.target)) set(false); });
   });
+
+  // ----- Check screen: add ?check to the address to see what this device is doing -----
+  if (/[?&]check\b/.test(location.search)) {
+    setTimeout(function () {
+      var probeEl = document.createElement('div');
+      probeEl.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden';
+      document.body.appendChild(probeEl);
+      var panel = document.getElementById('liturgy');
+      var lines = [
+        'Build: ' + (root.dataset.build || 'unknown'),
+        'Script: running',
+        'Reduce motion setting: ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'ON' : 'off'),
+        'Opening on this visit: ' + (root.classList.contains('intro-on') || root.classList.contains('intro-done') ? 'played' : 'not played'),
+        'Screen: ' + window.innerWidth + ' x ' + window.innerHeight + ' (smallest height ' + (probeEl.offsetHeight || 'unknown') + ')'
+      ];
+      if (panel) {
+        var pinnedNow = panel.parentElement.classList.contains('pinned');
+        lines.push('Order of worship: ' + (pinnedNow ? 'pins while scrolling' : 'does not pin, steps by itself') +
+          ' (panel ' + panel.offsetHeight + ' tall, sticks at ' + (parseInt(getComputedStyle(panel).top, 10) || 0) + ')');
+      }
+      var el = document.createElement('div');
+      el.className = 'check';
+      el.innerHTML = '<b>All Saints site check</b><ul><li>' + lines.join('</li><li>') + '</li></ul>';
+      document.body.appendChild(el);
+    }, 4500);
+  }
 
   // ----- Ticker: a button to stop and restart the moving text -----
   var toggle = document.getElementById('ticker-toggle');

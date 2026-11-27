@@ -2,6 +2,7 @@
 
 Run from this folder:  python build.py
 """
+import hashlib
 import io
 import os
 import re
@@ -41,6 +42,7 @@ def build():
     layout = read(os.path.join(SRC, 'layout.html'))
     pages = sorted(n for n in os.listdir(os.path.join(SRC, 'pages')) if n.endswith('.html'))
     listed = []
+    stamp = hashlib.sha1((read(os.path.join(SRC, 'styles.css')) + read(os.path.join(SRC, 'site.js'))).encode('utf-8')).hexdigest()[:8]
     for name in pages:
         body = read(os.path.join(SRC, 'pages', name))
         meta = re.match(r'<!--\s*title:\s*(.*?)\s*\|\s*page:\s*(\w+)(?:\s*\|\s*description:\s*(.*?))?\s*-->\n', body)
@@ -49,6 +51,7 @@ def build():
         title, page, description = meta.group(1), meta.group(2), meta.group(3)
         html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
         html = html.replace('{{title}}', title).replace('{{page}}', page)
+        html = html.replace('{{build}}', stamp)
         path = '' if name == 'index.html' else name
         html = html.replace('{{canonical}}', SITE + '/' + path)
         html = html.replace('{{og-description}}', '<meta property="og:description" content="%s">\n' % description if description else '')

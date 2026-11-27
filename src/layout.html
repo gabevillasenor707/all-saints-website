@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-page="{{page}}">
+<html lang="en" data-page="{{page}}" data-build="{{build}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Adding ?intro to the address plays the opening even on a device set to reduce motion.
     var asked = /[?&]intro\b/.test(location.search);
-    if (!calm) d.classList.add('motion');
+    d.classList.add(calm ? 'calm' : 'motion');
     if (d.dataset.page !== 'home') return;
     // Play on every fresh arrival at the homepage, but not when coming back to it from another page of this site.
     // A refresh counts as a fresh arrival.
@@ -31,7 +31,7 @@
       var refreshed = !!nav && nav.type === 'reload';
       internal = !refreshed && !!document.referrer && new URL(document.referrer).origin === location.origin;
     } catch (e) {}
-    if (asked || (!calm && !internal)) d.classList.add('intro-on');
+    if (asked || !internal) d.classList.add('intro-on');
   })();
   setTimeout(function () {
     if (!window.siteReady) document.documentElement.classList.remove('motion', 'intro-on');
@@ -41,7 +41,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={{build}}">
 </head>
 <body>
 
@@ -150,6 +150,6 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v={{build}}"></script>
 </body>
 </html>
