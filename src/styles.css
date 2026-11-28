@@ -693,3 +693,23 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 .map-card b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; margin: .5rem 0 .25rem; }
 .map-card p { margin: 0 0 1.25rem; }
 @media (max-width: 40rem) { .map-frame { height: auto; } .map-frame iframe { height: 20rem; } .map-frame::after { bottom: auto; height: 20rem; } .map-card { position: static; max-width: none; border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--rule); } }
+
+/* ----- Buttons: a pill with soft colour drifting inside it and a glow beneath. No arrow. ----- */
+.btn, .head-cta .btn { position: relative; isolation: isolate; overflow: hidden; justify-content: center; gap: 0; padding: .5rem 1.75rem; font-weight: 500; letter-spacing: .02em;
+  --b1: rgba(143, 174, 156, .45); --b2: rgba(181, 154, 99, .45); --b3: rgba(46, 112, 92, .9); --glow: rgba(11, 48, 40, .5);
+  box-shadow: 0 10px 24px -8px var(--glow), inset 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .25s ease, box-shadow .25s ease; }
+.head-cta .btn { padding: .5rem 1.25rem; }
+.btn::before, .btn::after, .btn-gold::after, .head-cta .btn::after, .contact-side .btn.light::after {
+  content: ""; position: absolute; z-index: -1; inset: -70% -25%; width: auto; height: auto; border-radius: 0; filter: blur(12px); opacity: .8; transition: opacity .3s ease; }
+.btn::before { background: radial-gradient(30% 42% at 24% 52%, var(--b1), transparent 70%), radial-gradient(28% 40% at 78% 42%, var(--b2), transparent 70%); animation: blob-a 9s ease-in-out infinite alternate; }
+.btn::after, .btn-gold::after, .head-cta .btn::after, .contact-side .btn.light::after { background: radial-gradient(26% 40% at 56% 62%, var(--b3), transparent 70%), radial-gradient(22% 34% at 8% 34%, var(--b2), transparent 70%); animation: blob-b 11s ease-in-out infinite alternate; }
+.btn:hover { background: var(--evergreen); transform: translateY(-2px); box-shadow: 0 16px 32px -8px var(--glow), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.btn:hover::before, .btn:hover::after { opacity: 1; animation-duration: 3.5s; }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-gold { --b1: rgba(244, 238, 223, .5); --b2: rgba(143, 118, 69, .5); --b3: rgba(217, 192, 138, .9); --glow: rgba(143, 118, 69, .55); }
+.btn-gold:hover { background: var(--gold); }
+.contact-side .btn.light { --b1: rgba(143, 174, 156, .5); --b2: rgba(181, 154, 99, .4); --b3: rgba(255, 255, 255, .9); --glow: rgba(0, 0, 0, .35); }
+.contact-side .btn.light:hover { background: var(--ivory); }
+@keyframes blob-a { from { transform: translate(-14%, -6%) rotate(0deg); } to { transform: translate(14%, 8%) rotate(28deg); } }
+@keyframes blob-b { from { transform: translate(12%, 6%) rotate(10deg); } to { transform: translate(-12%, -8%) rotate(-24deg); } }
+@media (prefers-reduced-motion: reduce) { .btn::before, .btn::after { animation: none !important; } .btn, .btn:hover { transition: none; transform: none; } }
