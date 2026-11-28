@@ -683,3 +683,13 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 .faq .answer cite { margin-top: 1rem; }
 @media (max-width: 62rem) { .faq-stage { grid-template-columns: 1fr; } .faq-intro { position: static; } }
 .faq-stage { margin-top: clamp(1.5rem, 4vw, 3rem); }
+
+/* ----- Contact: the map, toned to the site's ivory and evergreen, with the address on a glass card ----- */
+.map-frame { position: relative; overflow: hidden; border-radius: var(--r); border: 1px solid var(--rule); background: var(--paper); height: clamp(26rem, 60vh, 36rem); }
+.map-frame iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) sepia(.38) hue-rotate(-8deg) contrast(.92) brightness(1.03); }
+.map-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--evergreen); mix-blend-mode: soft-light; opacity: .35; }
+.map-card { position: absolute; z-index: 1; right: clamp(.75rem, 3vw, 2rem); top: clamp(.75rem, 3vw, 2rem); max-width: 21rem; padding: 1.5rem; border-radius: 14px; background: rgba(251, 248, 239, .82); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .3), 0 18px 40px rgba(11, 48, 40, .18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.map-card .caps { display: block; color: var(--evergreen); }
+.map-card b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; margin: .5rem 0 .25rem; }
+.map-card p { margin: 0 0 1.25rem; }
+@media (max-width: 40rem) { .map-frame { height: auto; } .map-frame iframe { height: 20rem; } .map-frame::after { bottom: auto; height: 20rem; } .map-card { position: static; max-width: none; border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--rule); } }
