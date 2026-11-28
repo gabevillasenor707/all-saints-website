@@ -14,6 +14,34 @@
     });
   }
 
+  // ----- Large statements: the words sharpen one after another as the heading comes into view -----
+  // Used only on the big statement headings, never on body text. Skipped when motion is reduced.
+  if (motion) {
+    var lit = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    document.querySelectorAll('h2.statement').forEach(function (h) {
+      if (h.closest('.vista')) return;
+      var count = 0;
+      Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+        if (node.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var span = document.createElement('span');
+          span.className = 'word';
+          span.style.setProperty('--i', count++);
+          span.textContent = part;
+          frag.appendChild(span);
+        });
+        h.replaceChild(frag, node);
+      });
+      h.classList.add('words');
+      lit.observe(h);
+    });
+  }
+
   // ----- Homepage opening -----
   var intro = document.getElementById('intro');
   if (intro) {

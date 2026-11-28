@@ -727,3 +727,7 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 .fact:hover .icon-tile::before, .icon-tile:hover::before { transform: translate(24%, -20%) rotate(18deg); }
 .fact:hover .icon-tile svg, .icon-tile:hover svg { transform: scale(1.1) rotate(-4deg); }
 @media (prefers-reduced-motion: reduce) { .icon-tile::before, .icon-tile::after, .icon-tile svg { transition: none; } }
+
+/* ----- Large statements: each word comes into focus in turn (set up by site.js; motion only) ----- */
+html.motion .statement.words .word { display: inline-block; opacity: .16; filter: blur(7px); transition: opacity .7s ease, filter .7s ease; transition-delay: calc(var(--i) * 60ms); }
+html.motion .statement.words.lit .word { opacity: 1; filter: none; }
