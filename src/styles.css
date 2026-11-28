@@ -509,7 +509,7 @@ footer { background: none; color: var(--ink); padding: 0 clamp(.75rem, 2vw, 1.5r
 .reads { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 34rem; }
 .reads li { border-bottom: 1px solid var(--rule); }
 .reads a { display: flex; justify-content: space-between; align-items: center; min-height: 3.25rem; text-decoration: none; }
-.reads a::after { content: "97"; font-family: system-ui, sans-serif; color: var(--evergreen); }
+.reads a::after { content: "\2197"; font-family: system-ui, sans-serif; color: var(--evergreen); }
 .reads a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
 .pair span { max-width: 30rem; }
 .pair:not(.sayings) > div { min-height: 0; padding-bottom: clamp(3rem, 7vw, 6rem); }
@@ -823,3 +823,12 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
   .map-frame iframe, .map-frame::after { height: 22rem; }
   .map-card { position: relative; top: auto; right: auto; margin: .75rem; max-width: none; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .3), 0 18px 40px rgba(11, 48, 40, .18); }
 }
+
+/* ===== Clean-up after the full-site check ===== */
+/* White wording on the pale gradient cards: a soft shadow so it can be read, without changing the gradient or the white */
+.door b, .pair > div b, .pair > div span { text-shadow: 0 1px 3px rgba(11, 48, 40, .6), 0 0 22px rgba(11, 48, 40, .5); }
+.door .caps, .pair > div small { text-shadow: 0 0 1px rgba(11, 48, 40, .9), 0 1px 4px rgba(11, 48, 40, .65), 0 0 14px rgba(11, 48, 40, .45); }
+/* Contact details: a taller target for a thumb */
+.contact-side p a { padding: .375rem 0; }
+/* Footer: room for "The Historic Presbyterian Church" on one line */
+@media (min-width: 62.01rem) { .foot { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .9fr); } }
