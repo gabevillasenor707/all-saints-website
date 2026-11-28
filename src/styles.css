@@ -731,3 +731,38 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 /* ----- Large statements: each word comes into focus in turn (set up by site.js; motion only) ----- */
 html.motion .statement.words .word { display: inline-block; opacity: .16; filter: blur(7px); transition: opacity .7s ease, filter .7s ease; transition-delay: calc(var(--i) * 60ms); }
 html.motion .statement.words.lit .word { opacity: 1; filter: none; }
+
+/* ----- Order of worship panels (Our worship). Without the script this is a plain numbered list with every line shown. ----- */
+.spines-note { margin: 0 0 1.5rem; color: var(--evergreen); font-size: 1.0625rem; }
+.spines { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.spine { position: relative; overflow: hidden; border-radius: var(--r); color: var(--ivory); background: linear-gradient(180deg, #5c8572, #3B6252); }
+.spine:nth-child(3n+2) { color: var(--ink); background: linear-gradient(180deg, #DCCB9C, #B59A63); }
+.spine:nth-child(3n) { background: linear-gradient(180deg, #1f5a4b, #0B3028); }
+.spine button { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding: 1.125rem 1.25rem .25rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.spine .num { font-family: var(--display); font-weight: 600; font-size: 1.5rem; font-variant-numeric: lining-nums; }
+.spine .name { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.spine p { margin: 0; padding: 0 1.25rem 1.25rem 3.75rem; max-width: 36rem; }
+.spine button:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; border-radius: var(--r); }
+.spine:nth-child(3n+2) button:focus-visible { outline-color: var(--evergreen); }
+.spines.js .spine button { cursor: pointer; }
+.spines.js .spine.open button { cursor: default; }
+/* On a narrow screen: a stack, one open at a time */
+.spines.js .spine:not(.open) p { display: none; }
+.spines.js .spine:not(.open) button { padding-bottom: 1.125rem; }
+/* On a wide screen: a row of tall panels; the open one is wide, the rest are narrow spines */
+@media (min-width: 62.01rem) {
+  .spines.js { display: flex; height: clamp(27rem, 64vh, 35rem); }
+  .spines.js .spine { flex: 1 1 0; min-width: 0; transition: flex-grow .65s cubic-bezier(.2, .7, .2, 1); }
+  .spines.js .spine.open { flex-grow: 9; }
+  .spines.js .spine button { flex-direction: column; align-items: flex-start; gap: 1.25rem; height: 100%; padding: 1.5rem 0 1.5rem 1.125rem; }
+  .spines.js .spine:not(.open) .name { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: var(--body); font-weight: 400; font-size: .8125rem; letter-spacing: .2em; text-transform: uppercase; }
+  .spines.js .spine:not(.open):hover { filter: brightness(1.08); }
+  .spines.js .spine.open button { height: auto; padding: clamp(1.75rem, 3vw, 2.75rem); gap: clamp(2rem, 6vh, 4rem); }
+  .spines.js .spine.open .num { font-size: 2rem; }
+  .spines.js .spine.open .name { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1.08; max-width: 9em; }
+  .spines.js .spine p { display: block; position: absolute; left: clamp(1.75rem, 3vw, 2.75rem); bottom: clamp(1.75rem, 3vw, 2.75rem); width: min(27rem, 46vw); padding: 0; font-size: 1.1875rem; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+  .spines.js .spine:not(.open) p { display: block; }
+  .spines.js .spine.open p { opacity: 1; visibility: visible; transition: opacity .5s ease .3s, visibility 0s; }
+  .spines.js .spine.open::after { content: attr(data-n); position: absolute; right: -.04em; bottom: -.2em; font-family: var(--display); font-weight: 600; font-size: clamp(12rem, 22vw, 19rem); line-height: 1; opacity: .13; pointer-events: none; font-variant-numeric: lining-nums; }
+}
+@media (prefers-reduced-motion: reduce) { .spines.js .spine, .spines.js .spine p { transition: none !important; } }

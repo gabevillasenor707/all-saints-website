@@ -176,6 +176,22 @@
     }
   }
 
+  // ----- Order of worship panels: one is open at a time; choosing another widens it and narrows the rest -----
+  var spines = document.querySelector('.spines');
+  if (spines) {
+    spines.classList.add('js');
+    var spineItems = spines.querySelectorAll('.spine');
+    spineItems.forEach(function (item) {
+      item.querySelector('button').addEventListener('click', function () {
+        spineItems.forEach(function (other) {
+          var on = other === item;
+          other.classList.toggle('open', on);
+          other.querySelector('button').setAttribute('aria-expanded', String(on));
+        });
+      });
+    });
+  }
+
   // ----- About menu: opens on click, closes on Escape, outside click, or when focus leaves -----
   document.querySelectorAll('.nav-group').forEach(function (group) {
     var btn = group.querySelector('.nav-btn');
