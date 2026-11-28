@@ -32,6 +32,28 @@ def read(path):
         return f.read()
 
 
+def ticker(match):
+    """The moving bar under a page's opening section, from a list of short phrases separated by |."""
+    items = [i.strip() for i in match.group(1).split('|') if i.strip()]
+    run = ' <i>&bull;</i> '.join(items) + ' <i>&bull;</i>'
+    spoken = '. '.join(i.rstrip('.') for i in items) + '.'
+    lines = [
+        '  <div class="ticker caps">',
+        '    <p class="visually-hidden">%s</p>' % spoken,
+        '    <div class="ticker-view">',
+        '      <div class="ticker-track" aria-hidden="true">',
+        '        <span>%s</span>' % run,
+        '        <span>%s</span>' % run,
+        '      </div>',
+        '    </div>',
+        '    <button type="button" class="ticker-toggle" id="ticker-toggle" aria-pressed="false" aria-label="Pause the moving text">',
+        '      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>',
+        '    </button>',
+        '  </div>',
+    ]
+    return chr(10).join(lines) + chr(10)
+
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     layout = read(os.path.join(SRC, 'layout.html'))
@@ -44,6 +66,7 @@ def build():
         if not meta:
             raise SystemExit('%s: first line must be <!-- title: ... | page: ... [| description: ...] -->' % name)
         title, page, description = meta.group(1), meta.group(2), meta.group(3)
+        body = re.sub(r'[ \t]*<!--\s*ticker:\s*(.*?)\s*-->\n', ticker, body)
         html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
         html = html.replace('{{title}}', title).replace('{{page}}', page)
         html = html.replace('{{build}}', stamp)
