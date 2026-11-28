@@ -713,3 +713,17 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 @keyframes blob-a { from { transform: translate(-14%, -6%) rotate(0deg); } to { transform: translate(14%, 8%) rotate(28deg); } }
 @keyframes blob-b { from { transform: translate(12%, 6%) rotate(10deg); } to { transform: translate(-12%, -8%) rotate(-24deg); } }
 @media (prefers-reduced-motion: reduce) { .btn::before, .btn::after { animation: none !important; } .btn, .btn:hover { transition: none; transform: none; } }
+
+/* ----- Icons: a frosted tile in front of a tilted colour tile, with a white line icon. Three tones. ----- */
+.icon-tile { position: relative; isolation: isolate; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: .75rem 1rem 1.5rem 0; color: #fff; letter-spacing: 0;
+  --c1: #9dbcab; --c2: #5f8a76; --cg: rgba(143, 174, 156, .62); }
+.icon-tile.gold { --c1: #dfc893; --c2: #b08f4f; --cg: rgba(196, 170, 112, .66); }
+.icon-tile.deep { --c1: #2e705c; --c2: #0B3028; --cg: rgba(31, 90, 75, .7); }
+.icon-tile::before, .icon-tile::after { content: ""; position: absolute; inset: 0; border-radius: 28%; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.icon-tile::before { z-index: -2; background: linear-gradient(135deg, var(--c1), var(--c2)); transform: translate(20%, -16%) rotate(12deg); }
+.icon-tile::after { z-index: -1; background: linear-gradient(140deg, rgba(255, 255, 255, .5), var(--cg) 55%); border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 12px 22px -12px var(--c2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.icon-tile svg { width: 46%; height: 46%; filter: drop-shadow(0 1px 2px rgba(11, 48, 40, .35)); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.fact:hover .icon-tile::after, .icon-tile:hover::after { transform: scale(1.1) rotate(-4deg); }
+.fact:hover .icon-tile::before, .icon-tile:hover::before { transform: translate(24%, -20%) rotate(18deg); }
+.fact:hover .icon-tile svg, .icon-tile:hover svg { transform: scale(1.1) rotate(-4deg); }
+@media (prefers-reduced-motion: reduce) { .icon-tile::before, .icon-tile::after, .icon-tile svg { transition: none; } }
