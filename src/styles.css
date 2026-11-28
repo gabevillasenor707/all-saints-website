@@ -771,3 +771,55 @@ html.motion .words .word { display: inline-block; opacity: .16; filter: blur(7px
 html.motion .words.lit .word { opacity: 1; filter: none; }
 /* Long passages: stop the stagger growing past about a second and a half */
 html.motion .words .word, html.motion .statement.words .word { transition-delay: min(calc(var(--i) * 45ms), 1.4s); }
+
+/* ===== Phone versions of the newer pieces ===== */
+.faq-stage + .onward { margin-top: 1.5rem; }
+
+/* Icon tiles: with no hover on a phone, the tile makes its move once as its card arrives */
+@keyframes tile-pop { 0% { transform: scale(.8) rotate(7deg); } 55% { transform: scale(1.12) rotate(-5deg); } 100% { transform: none; } }
+@keyframes tile-swing { 0% { transform: translate(0, 0) rotate(0deg); } 60% { transform: translate(26%, -22%) rotate(20deg); } 100% { transform: translate(20%, -16%) rotate(12deg); } }
+html.motion .fact.in .icon-tile::after, html.motion .fact.in .icon-tile svg { animation: tile-pop .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+
+/* Buttons: on touch screens the colour is always at its fuller strength, since there is no hover to bring it up */
+@media (hover: none) { .btn::before, .btn::after { opacity: 1; animation-duration: 6s; } }
+
+@media (max-width: 62rem) {
+  /* Order of worship: the open panel is tall with a large name and numeral, the rest are slim bars; it grows open smoothly */
+  .spines.js .spine button { padding: 1.125rem 1.25rem; transition: padding .5s cubic-bezier(.2, .7, .2, 1); }
+  .spines.js .spine .name { transition: font-size .45s cubic-bezier(.2, .7, .2, 1); }
+  .spines.js .spine:not(.open) p, .spines.js .spine p { display: block; position: relative; max-height: 0; opacity: 0; overflow: hidden; padding: 0 1.5rem; font-size: 1.125rem; transition: max-height .55s cubic-bezier(.2, .7, .2, 1), opacity .4s ease, padding .55s cubic-bezier(.2, .7, .2, 1); }
+  .spines.js .spine.open p { max-height: 16rem; opacity: 1; padding: 0 1.5rem 1.75rem; }
+  .spines.js .spine.open button { flex-direction: column; align-items: flex-start; gap: 2.25rem; padding: 1.5rem 1.5rem 1.25rem; }
+  .spines.js .spine.open .num { font-size: 1.75rem; }
+  .spines.js .spine.open .name { font-size: 2.5rem; line-height: 1.08; }
+  .spines.js .spine.open::after { content: attr(data-n); position: absolute; right: -.04em; bottom: -.22em; font-family: var(--display); font-weight: 600; font-size: 11rem; line-height: 1; opacity: .13; pointer-events: none; font-variant-numeric: lining-nums; }
+  .spines.js .spine:not(.open) button::after { content: "+"; margin-left: auto; font-family: system-ui, sans-serif; font-size: 1.25rem; opacity: .75; }
+
+  /* Contact: a band of colour shows above the card, and the card uses the full width */
+  .contact-stage { padding: 5.5rem .625rem .625rem;
+    background:
+      radial-gradient(20rem 13rem at 0% 0%, rgba(181, 154, 99, .92), transparent 70%),
+      radial-gradient(18rem 12rem at 100% 0%, rgba(143, 174, 156, .82), transparent 70%),
+      radial-gradient(22rem 12rem at 50% 100%, rgba(181, 154, 99, .3), transparent 70%),
+      var(--evergreen); }
+  .contact-card { padding: .5rem; gap: .5rem; }
+  .contact-side { padding: 1.5rem 1.25rem 1.75rem; }
+
+  /* Questions: the colour sits in soft pools sized for a tall, narrow panel, and the cards get more room */
+  .faq-stage { padding: 1.75rem .875rem 1rem;
+    background:
+      radial-gradient(19rem 19rem at 100% 0%, rgba(143, 174, 156, .6), transparent 70%),
+      radial-gradient(17rem 26rem at 100% 55%, rgba(143, 174, 156, .3), transparent 70%),
+      radial-gradient(21rem 21rem at 0% 100%, rgba(181, 154, 99, .45), transparent 70%),
+      var(--paper); }
+  .faq-intro { padding: 0 .5rem; }
+  .faq .answer blockquote { margin: 1.25rem 0; padding: 1rem 1.125rem; }
+}
+
+/* Map on a phone: the glass address card sits just under the map, clear of Google's own credit line */
+@media (max-width: 40rem) {
+  .map-frame { height: auto; background: var(--paper); }
+  .map-frame iframe, .map-frame::after { height: 22rem; }
+  .map-card { position: relative; top: auto; right: auto; margin: .75rem; max-width: none; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 5px rgba(255, 255, 255, .3), 0 18px 40px rgba(11, 48, 40, .18); }
+}
