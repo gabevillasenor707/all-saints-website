@@ -766,3 +766,8 @@ html.motion .statement.words.lit .word { opacity: 1; filter: none; }
   .spines.js .spine.open::after { content: attr(data-n); position: absolute; right: -.04em; bottom: -.2em; font-family: var(--display); font-weight: 600; font-size: clamp(12rem, 22vw, 19rem); line-height: 1; opacity: .13; pointer-events: none; font-variant-numeric: lining-nums; }
 }
 @media (prefers-reduced-motion: reduce) { .spines.js .spine, .spines.js .spine p { transition: none !important; } }
+/* The same word-by-word focus on every piece of large display type the script marks */
+html.motion .words .word { display: inline-block; opacity: .16; filter: blur(7px); transition: opacity .7s ease, filter .7s ease; transition-delay: calc(var(--i) * 60ms); }
+html.motion .words.lit .word { opacity: 1; filter: none; }
+/* Long passages: stop the stagger growing past about a second and a half */
+html.motion .words .word, html.motion .statement.words .word { transition-delay: min(calc(var(--i) * 45ms), 1.4s); }

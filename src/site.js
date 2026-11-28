@@ -15,13 +15,13 @@
   }
 
   // ----- Large statements: the words sharpen one after another as the heading comes into view -----
-  // Used only on the big statement headings, never on body text. Skipped when motion is reduced.
+  // Used on large display type across the site (page titles, statements, large quotations), never on body text.
   if (motion) {
     var lit = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); lit.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -18% 0px' });
-    document.querySelectorAll('h2.statement').forEach(function (h) {
-      if (h.closest('.vista')) return;
+    document.querySelectorAll('h1, .statement, .faq-intro h2, .contact-side h2, .contact-form h2, .catechism blockquote, .qa dd').forEach(function (h) {
+      if (h.closest('#intro')) return;
       var count = 0;
       Array.prototype.slice.call(h.childNodes).forEach(function (node) {
         if (node.nodeType !== 3) return;
