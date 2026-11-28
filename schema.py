@@ -85,6 +85,7 @@ PAGES = {
     'newhere':    {'type': 'WebPage',     'main': None,   'extra': []},
     'children':   {'type': 'WebPage',     'main': None,   'extra': []},
     'table':      {'type': 'WebPage',     'main': None,   'extra': []},
+    'bring':      {'type': 'WebPage',     'main': None,   'extra': []},
     'worship':    {'type': 'WebPage',     'main': None,   'extra': []},
     'about':      {'type': 'AboutPage',   'main': ORG,    'extra': []},
     'beliefs':    {'type': 'WebPage',     'main': None,   'extra': []},

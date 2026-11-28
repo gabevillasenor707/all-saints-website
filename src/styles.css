@@ -624,3 +624,6 @@ html.calm.intro-done .hero-copy > *, html.calm.intro-done .hero-photo { animatio
 .qa.plain blockquote { margin: 1.75rem 0; padding: clamp(1.25rem, 3vw, 2rem); background: var(--wash-cream); border-radius: var(--r); font-style: italic; }
 .qa.plain blockquote cite, .qa.plain .refs { display: block; font-style: normal; font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--evergreen); }
 .qa.plain blockquote cite { margin-top: 1rem; }
+
+/* Two onward buttons side by side keep a gap, and stack with one on a phone */
+.onward { display: flex; flex-wrap: wrap; gap: .75rem; }
