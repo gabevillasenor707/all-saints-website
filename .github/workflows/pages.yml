@@ -1,4 +1,6 @@
 # Builds the site from src/ and publishes it to GitHub Pages whenever main changes.
+# Two jobs: "build" makes the pages and uploads them; "deploy" publishes that upload.
+# They are separate so the upload has settled before the deploy asks for it.
 name: Publish site
 
 on:
@@ -16,11 +18,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,5 +31,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
