@@ -832,3 +832,11 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
 .contact-side p a { padding: .375rem 0; }
 /* Footer: room for "The Historic Presbyterian Church" on one line */
 @media (min-width: 62.01rem) { .foot { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .9fr); } }
+
+/* ----- Children page: four cards, each with an icon tile, a title and its paragraphs ----- */
+.kids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+.kid .caps { display: block; color: var(--evergreen); margin-bottom: .35rem; }
+.kid h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.125rem); line-height: 1.2; margin: 0 0 1rem; padding-bottom: .875rem; border-bottom: 1px solid var(--gold); text-wrap: balance; }
+.kid p { margin: 0 0 1rem; max-width: 34rem; }
+.kid p:last-child { margin-bottom: 0; }
+@media (max-width: 62rem) { .kids { grid-template-columns: 1fr; } }
