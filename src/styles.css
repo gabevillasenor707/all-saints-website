@@ -840,3 +840,13 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
 .kid p { margin: 0 0 1rem; max-width: 34rem; }
 .kid p:last-child { margin-bottom: 0; }
 @media (max-width: 62rem) { .kids { grid-template-columns: 1fr; } }
+
+/* ----- History: the same expanding panels, numbered by year ----- */
+.spines.years .spine .num { letter-spacing: .02em; }
+@media (min-width: 62.01rem) {
+  .spines.years.js .spine .num { font-size: 1.25rem; }
+  .spines.years.js .spine.open .num { font-size: 2rem; }
+  .spines.years.js .spine.open::after { font-size: clamp(8rem, 15vw, 13rem); right: -.03em; bottom: -.18em; }
+  .spines.years.js { height: clamp(24rem, 56vh, 30rem); }
+}
+@media (max-width: 62rem) { .spines.years.js .spine.open::after { font-size: 7.5rem; } }
