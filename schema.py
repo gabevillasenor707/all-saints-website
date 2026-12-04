@@ -61,7 +61,7 @@ FIRST_SERVICE = {
     '@type': 'Event',
     '@id': EVENT,
     'name': 'First service of All Saints Presbyterian',
-    'startDate': '2027-01-24T10:30:00-08:00',
+    'startDate': '2027-01-24T10:45:00-08:00',
     'eventStatus': 'https://schema.org/EventScheduled',
     'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
     'location': {'@id': PLACE},
