@@ -1,5 +1,8 @@
 """Build the All Saints site: wrap each page in src/pages with src/layout.html and write it to site/.
 
+The English pages are written to site/. Each one is then also turned into its Spanish page by es.py
+and written to site/espanol/ (the English home page becomes espanol/home.html).
+
 Run from this folder:  python build.py
 """
 import hashlib
@@ -8,11 +11,13 @@ import os
 import re
 import shutil
 
+import es
 import schema
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 OUT = os.path.join(HERE, 'site')
+SPANISH = 'espanol'  # the folder the Spanish side is published in
 
 # Photographs of the building, stored with the site (credited in the footer). Replace the files in
 # src/assets/photos with the church's own when they exist; keep the same names.
@@ -32,11 +37,20 @@ def read(path):
         return f.read()
 
 
-def ticker(match):
+def write(path, text):
+    with io.open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
+def ticker(match, spanish=False):
     """The moving bar under a page's opening section, from a list of short phrases separated by |."""
     items = [i.strip() for i in match.group(1).split('|') if i.strip()]
+    if spanish:
+        items = [es.tr(i) for i in items]
     run = ' <i>&bull;</i> '.join(items) + ' <i>&bull;</i>'
     spoken = '. '.join(i.rstrip('.') for i in items) + '.'
+    if spanish:
+        spoken = es.OPEN + spoken + es.CLOSE
     lines = [
         '  <div class="ticker caps">',
         '    <p class="visually-hidden">%s</p>' % spoken,
@@ -54,52 +68,89 @@ def ticker(match):
     return chr(10).join(lines) + chr(10)
 
 
+def addresses(name):
+    """Where one page lives on the English side and on the Spanish side."""
+    english = SITE + '/' + ('' if name == 'index.html' else name)
+    spanish_name = 'home.html' if name == 'index.html' else name
+    return english, SITE + '/' + SPANISH + '/' + spanish_name, spanish_name
+
+
+def render(name, layout, stamp, spanish=False):
+    """One finished page. Returns (page key, its address, the HTML)."""
+    body = read(os.path.join(SRC, 'pages', name))
+    meta = re.match(r'<!--\s*title:\s*(.*?)\s*\|\s*page:\s*(\w+)(?:\s*\|\s*description:\s*(.*?))?\s*-->\n', body)
+    if not meta:
+        raise SystemExit('%s: first line must be <!-- title: ... | page: ... [| description: ...] -->' % name)
+    title, page, description = meta.group(1), meta.group(2), meta.group(3)
+    english_url, spanish_url, _ = addresses(name)
+    url = spanish_url if spanish else english_url
+    if spanish:
+        title, description = es.tr(title), es.tr(description)
+    body = re.sub(r'[ \t]*<!--\s*ticker:\s*(.*?)\s*-->\n', lambda m: ticker(m, spanish), body)
+    html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
+    html = html.replace('{{title}}', title).replace('{{page}}', page)
+    html = html.replace('{{build}}', stamp)
+    html = html.replace('{{canonical}}', url)
+    # Tell search engines that each page has a twin in the other language.
+    twins = '' if page == 'notfound' else (
+        '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="es" href="%s">\n' % (english_url, spanish_url))
+    html = html.replace('{{alternates}}', twins)
+    html = html.replace('{{og-description}}', '<meta property="og:description" content="%s">\n' % description if description else '')
+    html = html.replace('{{structured}}', schema.script(page, url, title, description, 'es' if spanish else 'en-US'))
+    html = html.replace('{{description}}', '<meta name="description" content="%s">\n' % description if description else '')
+    html = html.replace('{{group-about}}', ' data-current="true"' if page in ABOUT_GROUP else '')
+    for key in NAV:
+        html = html.replace('{{cur-%s}}' % key, ' aria-current="page"' if key == page else '')
+    for key, path in PHOTOS.items():
+        html = html.replace('{{%s}}' % key, path)
+    left = re.findall(r'\{\{[\w-]+\}\}', html)
+    if left:
+        raise SystemExit('%s: unfilled placeholders %s' % (name, sorted(set(left))))
+    if spanish:
+        html = es.translate(html)
+    elif page == 'notfound':
+        # The not-found page is shown at whatever address was mistyped, in any folder, so its links start from the top.
+        html = html.replace('<head>', '<head>' + chr(10) + '<base href="/">', 1)
+    return page, url, html
+
+
 def build():
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, SPANISH), exist_ok=True)
     layout = read(os.path.join(SRC, 'layout.html'))
     pages = sorted(n for n in os.listdir(os.path.join(SRC, 'pages')) if n.endswith('.html'))
     listed = []
     stamp = hashlib.sha1((read(os.path.join(SRC, 'styles.css')) + read(os.path.join(SRC, 'site.js'))).encode('utf-8')).hexdigest()[:8]
     for name in pages:
-        body = read(os.path.join(SRC, 'pages', name))
-        meta = re.match(r'<!--\s*title:\s*(.*?)\s*\|\s*page:\s*(\w+)(?:\s*\|\s*description:\s*(.*?))?\s*-->\n', body)
-        if not meta:
-            raise SystemExit('%s: first line must be <!-- title: ... | page: ... [| description: ...] -->' % name)
-        title, page, description = meta.group(1), meta.group(2), meta.group(3)
-        body = re.sub(r'[ \t]*<!--\s*ticker:\s*(.*?)\s*-->\n', ticker, body)
-        html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
-        html = html.replace('{{title}}', title).replace('{{page}}', page)
-        html = html.replace('{{build}}', stamp)
-        path = '' if name == 'index.html' else name
-        html = html.replace('{{canonical}}', SITE + '/' + path)
-        html = html.replace('{{og-description}}', '<meta property="og:description" content="%s">\n' % description if description else '')
-        html = html.replace('{{structured}}', schema.script(page, SITE + '/' + path, title, description))
+        page, url, html = render(name, layout, stamp)
+        write(os.path.join(OUT, name), html)
         if page != 'notfound':
-            listed.append(SITE + '/' + path)
-        html = html.replace('{{description}}', '<meta name="description" content="%s">\n' % description if description else '')
-        html = html.replace('{{group-about}}', ' data-current="true"' if page in ABOUT_GROUP else '')
-        for key in NAV:
-            html = html.replace('{{cur-%s}}' % key, ' aria-current="page"' if key == page else '')
-        for key, url in PHOTOS.items():
-            html = html.replace('{{%s}}' % key, url)
-        left = re.findall(r'\{\{[\w-]+\}\}', html)
-        if left:
-            raise SystemExit('%s: unfilled placeholders %s' % (name, sorted(set(left))))
-        with io.open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(html)
+            listed.append(url)
+    for name in pages:
+        page, url, html = render(name, layout, stamp, spanish=True)
+        write(os.path.join(OUT, SPANISH, addresses(name)[2]), html)
+        if page != 'notfound':
+            listed.append(url)
+    # Someone who types the folder alone (/espanol/) is sent on to the Spanish home page.
+    home = SITE + '/' + SPANISH + '/home.html'
+    write(os.path.join(OUT, SPANISH, 'index.html'),
+          '<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<title>All Saints Presbyterian</title>\n'
+          '<link rel="canonical" href="%s">\n<meta http-equiv="refresh" content="0; url=home.html">\n</head>\n'
+          '<body>\n<p><a href="home.html">All Saints Presbyterian en espa&ntilde;ol</a></p>\n</body>\n</html>\n' % home)
     for asset in ('styles.css', 'site.js', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest'):
         shutil.copyfile(os.path.join(SRC, asset), os.path.join(OUT, asset))
     shutil.copytree(os.path.join(SRC, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
     # Files a public site needs: a list of pages for search engines, a welcome to crawlers, and the domain name.
-    with io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.write(''.join('  <url><loc>%s</loc></url>\n' % u for u in listed))
-        f.write('</urlset>\n')
-    with io.open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
-    with io.open(os.path.join(OUT, 'CNAME'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('oregonallsaintschurch.org\n')
-    print('built %d pages into %s' % (len(pages), OUT))
+    write(os.path.join(OUT, 'sitemap.xml'),
+          '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + ''.join('  <url><loc>%s</loc></url>\n' % u for u in listed) + '</urlset>\n')
+    write(os.path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
+    write(os.path.join(OUT, 'CNAME'), 'oregonallsaintschurch.org\n')
+    print('built %d pages in English and %d in Spanish into %s' % (len(pages), len(pages), OUT))
+    if es.missing:
+        # Not an error: the page is still built, with that sentence left in English until es.py has a line for it.
+        print('\nSpanish wording missing for %d piece(s) of English (add them to STRINGS in es.py):' % len(set(es.missing)))
+        for text in sorted(set(es.missing)):
+            print('  - ' + text)
 
 
 if __name__ == '__main__':

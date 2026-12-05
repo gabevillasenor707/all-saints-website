@@ -96,7 +96,7 @@ PAGES = {
 }
 
 
-def graph(page, url, title, description):
+def graph(page, url, title, description, language='en-US'):
     """The linked data for one page, or None for pages that should carry none (the not-found page)."""
     spec = PAGES.get(page)
     if spec is None:
@@ -106,7 +106,7 @@ def graph(page, url, title, description):
         '@id': url + '#webpage',
         'url': url,
         'name': html.unescape(title),
-        'inLanguage': 'en-US',
+        'inLanguage': language,
         'isPartOf': {'@id': WEBSITE},
         'about': {'@id': ORG},
     }
@@ -117,9 +117,9 @@ def graph(page, url, title, description):
     return {'@context': 'https://schema.org', '@graph': [SITE_NODE, ORGANIZATION, BUILDING, node] + spec['extra']}
 
 
-def script(page, url, title, description):
+def script(page, url, title, description, language='en-US'):
     """The same data as an HTML script element, safe to place in a page."""
-    data = graph(page, url, title, description)
+    data = graph(page, url, title, description, language)
     if data is None:
         return ''
     text = json.dumps(data, ensure_ascii=False, indent=1).replace('<', '\\u003c')

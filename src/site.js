@@ -3,6 +3,25 @@
   var root = document.documentElement;
   var motion = root.classList.contains('motion');
 
+  // ----- The few sentences this script says itself, in the language of the page -----
+  var words = root.lang === 'es' ? {
+    play: 'Reanudar el texto en movimiento',
+    pause: 'Pausar el texto en movimiento',
+    name: 'Escribe tu nombre.',
+    email: 'Escribe un correo electrónico válido.',
+    message: 'Escribe un mensaje.',
+    subject: 'Mensaje desde el sitio web de All Saints',
+    sent: 'Tu aplicación de correo debería abrirse con tu mensaje listo para enviar. Si no se abre, escribe a '
+  } : {
+    play: 'Play the moving text',
+    pause: 'Pause the moving text',
+    name: 'Enter your name.',
+    email: 'Enter a valid email address.',
+    message: 'Enter a message.',
+    subject: 'Message from the All Saints website',
+    sent: 'Your email app should open with your message ready to send. If it does not, write to '
+  };
+
   // ----- Reveal on scroll -----
   if (motion) {
     var io = new IntersectionObserver(function (entries) {
@@ -237,7 +256,7 @@
   if (toggle) toggle.addEventListener('click', function () {
     var paused = toggle.parentElement.classList.toggle('paused');
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? 'Play the moving text' : 'Pause the moving text');
+    toggle.setAttribute('aria-label', paused ? words.play : words.pause);
   });
 
   // ----- Contact form: checks the fields, then opens the visitor's email program with the message -----
@@ -245,9 +264,9 @@
   if (form) {
     var status = document.getElementById('form-status');
     var rules = {
-      name: function (v) { return v.trim() ? '' : 'Enter your name.'; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address.'; },
-      message: function (v) { return v.trim() ? '' : 'Enter a message.'; }
+      name: function (v) { return v.trim() ? '' : words.name; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : words.email; },
+      message: function (v) { return v.trim() ? '' : words.message; }
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -265,9 +284,9 @@
       var newline = String.fromCharCode(10);
       var body = form.elements.message.value.trim() + newline + newline + form.elements.name.value.trim() + newline + form.elements.email.value.trim();
       window.location.href = 'mailto:' + form.dataset.to +
-        '?subject=' + encodeURIComponent('Message from the All Saints website') +
+        '?subject=' + encodeURIComponent(words.subject) +
         '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email app should open with your message ready to send. If it does not, write to ' + form.dataset.to + '.';
+      status.textContent = words.sent + form.dataset.to + '.';
     });
   }
 })();

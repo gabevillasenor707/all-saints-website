@@ -850,3 +850,7 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
   .spines.years.js { height: clamp(24rem, 56vh, 30rem); }
 }
 @media (max-width: 62rem) { .spines.years.js .spine.open::after { font-size: 7.5rem; } }
+
+/* ----- Footer: the link to the site in the other language ----- */
+.foot-lang a { font-size: .8125rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: .45rem .9rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--evergreen); display: inline-block; }
+.foot-lang a:hover { border-color: var(--evergreen); background: rgba(11, 48, 40, .06); }
