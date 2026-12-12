@@ -502,6 +502,23 @@ STRINGS = {
     "Names to be added soon.": "Los nombres se añadirán pronto.",
     "Coming soon": "Próximamente",
     "Speak with an elder": "Habla con un anciano",
+    "Elder training": "Formación de ancianos",
+    "What do our elders go through?": "¿Por qué proceso pasan nuestros ancianos?",
+    "The goal of all our elders is to become ad fontes readers and to glorify God.":
+        "La meta de todos nuestros ancianos es llegar a ser lectores ad fontes y glorificar a Dios.",
+    "We take the calling and roles of our leadership and of anyone on staff seriously, and we train them up to equip the next generation of Christians.":
+        "Tomamos en serio el llamado y las funciones de nuestro liderazgo y de todo nuestro personal, y los capacitamos para equipar a la próxima generación de cristianos.",
+    "Both booklets are free for anyone to have and use.": "Ambos folletos son gratuitos para que cualquiera los tenga y los use. Están en inglés.",
+    "PDF &middot; 408 pages": "PDF · 408 páginas · en inglés",
+    "Reading copy": "Copia de lectura",
+    "Elder Training: a one-year Bible and doctrine study plan, page after page, for reading on a screen.":
+        "Formación de ancianos: un plan de estudio de un año de Biblia y doctrina, página tras página, para leer en pantalla.",
+    "Open the reading copy": "Abrir la copia de lectura",
+    "PDF &middot; 102 sheets": "PDF · 102 hojas · en inglés",
+    "Print booklets": "Folletos para imprimir",
+    "The same plan arranged to print on both sides, fold, and staple as a reference booklet and twelve study booklets.":
+        "El mismo plan dispuesto para imprimir por ambos lados, doblar y engrapar como un folleto de referencia y doce folletos de estudio.",
+    "Open the print booklets": "Abrir los folletos para imprimir",
 
     # ----- Contact -----
     "Contact | All Saints Presbyterian": "Contacto | All Saints Presbyterian",
@@ -670,7 +687,7 @@ OPEN, CLOSE = '<!--es-->', '<!--/es-->'
 _PIECES = re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S)
 _ATTR = re.compile(r'\b(alt|aria-label|data-note|title)="([^"]+)"')
 _DROPCAP = re.compile(r'aria-label="(\w)"(><use href="#block"/><text[^>]*>)\1(</text></svg>)(\S[^<]*)')
-_LOCAL_FILE = re.compile(r'\b(src|href)="(?!https?:|mailto:|tel:|#|\.\./|/)([^"]+\.(?:svg|jpg|jpeg|png|ico|css|js|webmanifest)(?:\?[^"]*)?)"')
+_LOCAL_FILE = re.compile(r'\b(src|href)="(?!https?:|mailto:|tel:|#|\.\./|/)([^"]+\.(?:svg|jpg|jpeg|png|ico|css|js|webmanifest|pdf)(?:\?[^"]*)?)"')
 
 missing = []  # English wording met while building that has no Spanish line yet
 
