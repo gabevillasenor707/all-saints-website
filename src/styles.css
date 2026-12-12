@@ -858,3 +858,4 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
 /* ----- A card that ends in a button: a little air above it ----- */
 .kid p .btn { margin-top: .5rem; }
 .head + .kids { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kids-note { margin: clamp(2.5rem, 5vw, 4rem) 0 1.5rem; color: var(--evergreen); font-size: 1.0625rem; }

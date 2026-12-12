@@ -519,6 +519,12 @@ STRINGS = {
     "The same plan arranged to print on both sides, fold, and staple as a reference booklet and twelve study booklets.":
         "El mismo plan dispuesto para imprimir por ambos lados, doblar y engrapar como un folleto de referencia y doce folletos de estudio.",
     "Open the print booklets": "Abrir los folletos para imprimir",
+    "Required reading": "Lectura requerida",
+    "A One-Year Guide to Systematic Theology.": "Una guía de un año para la teología sistemática. En inglés.",
+    "The Westminster Assembly": "La Asamblea de Westminster",
+    "The Confession of Faith, the Larger and Shorter Catechism, the Sum of Saving Knowledge, the Directory for Public Worship, and other associated documents.":
+        "La Confesión de Fe, los Catecismos Mayor y Menor, la Suma del Conocimiento Salvador, el Directorio para el Culto Público y otros documentos relacionados. En inglés.",
+    "View at Westminster Bookstore": "Ver en Westminster Bookstore",
 
     # ----- Contact -----
     "Contact | All Saints Presbyterian": "Contacto | All Saints Presbyterian",
@@ -660,7 +666,7 @@ KEEP = {
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
     "Gabriel Villase&ntilde;or", "gabriel.v@jvillechurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
-    "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Letra decorada P", "Letra decorada O",
+    "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
 }
 
 # Whole pieces of a page that have to change together (word order differs, or a letter and its drawing change).
