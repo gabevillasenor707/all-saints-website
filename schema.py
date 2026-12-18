@@ -36,7 +36,7 @@ ORGANIZATION = {
     'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png', 'width': 512, 'height': 512},
     'address': ADDRESS,
     'location': {'@id': PLACE},
-    'email': 'gabriel.v@jvillechurch.org',
+    'email': 'gabriel@oregonallsaintschurch.org',
     'telephone': '+1-541-630-3974',
 }
 
@@ -76,7 +76,7 @@ CHURCH_PLANTER = {
     'jobTitle': 'Church Planter',
     'worksFor': {'@id': ORG},
     'image': SITE + '/assets/pastor-gabriel-villasenor.jpg',
-    'email': 'gabriel.v@jvillechurch.org',
+    'email': 'gabriel@oregonallsaintschurch.org',
 }
 
 # What kind of page each one is, what it is mainly about, and anything extra it describes.

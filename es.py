@@ -535,6 +535,7 @@ STRINGS = {
     "Ask to speak with an elder": "Pide hablar con un anciano",
     "Reach us directly": "Comunícate con nosotros",
     "Gabriel Villase&ntilde;or, Church Planter": "Gabriel Villaseñor, plantador de iglesias",
+    "Gabriel Villase&ntilde;or with his family": "Gabriel Villaseñor con su familia",
     "The Lord&rsquo;s Day, 9:00 and 10:45 a.m.": "El Día del Señor, 9:00 y 10:45 a.m.",
     "at 9:00 a.m. English service at 10:45 a.m. The Historic Presbyterian Church, 405 E California St, Jacksonville, OR 97530.":
         "a las 9:00 a.m. Servicio en inglés a las 10:45 a.m. La Iglesia Presbiteriana Histórica, 405 E California St, Jacksonville, OR 97530.",
@@ -680,7 +681,7 @@ KEEP = {
     "All Saints Presbyterian | Jacksonville, Oregon", "All Saints Presbyterian", "Servicio en espa&ntilde;ol", "servicio en espa&ntilde;ol",
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
-    "Gabriel Villase&ntilde;or", "gabriel.v@jvillechurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
+    "Gabriel Villase&ntilde;or", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
 }
 
