@@ -859,3 +859,14 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
 .kid p .btn { margin-top: .5rem; }
 .head + .kids { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .kids-note { margin: clamp(2.5rem, 5vw, 4rem) 0 1.5rem; color: var(--evergreen); font-size: 1.0625rem; }
+
+/* ----- Header: Give (gold) beside Plan your visit. The header is sticky, so both stay in view. ----- */
+.head-cta { display: flex; align-items: center; gap: .5rem; }
+.head-cta .btn { white-space: nowrap; }
+@media (max-width: 36rem) {
+  .site-head .wrap { width: calc(100% - 1.5rem); gap: .5rem; }
+  .site-head .logo img { width: clamp(7.5rem, 36vw, 11rem); }
+  .head-cta { gap: .375rem; }
+  .head-cta .btn { padding: .5rem .8rem; font-size: .9375rem; }
+}
+@media (max-width: 23.5rem) { .head-cta .btn { padding: .5rem .6rem; font-size: .875rem; } }

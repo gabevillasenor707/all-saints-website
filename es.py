@@ -29,6 +29,7 @@ STRINGS = {
     "Our worship": "Nuestra adoración",
     "Contact": "Contacto",
     "Plan your visit": "Planifica tu visita",
+    "Give": "Ofrendar",
     "Word. Sacraments. Prayer.": "Palabra. Sacramentos. Oración.",
     "&ldquo;To all the saints in Christ Jesus&rdquo; &mdash; Philippians 1:1": "«A todos los santos en Cristo Jesús» — Filipenses 1:1",
     "Gather": "Reunión",
