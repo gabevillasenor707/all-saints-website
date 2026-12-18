@@ -38,6 +38,10 @@ ORGANIZATION = {
     'location': {'@id': PLACE},
     'email': 'gabriel@oregonallsaintschurch.org',
     'telephone': '+1-541-630-3974',
+    'sameAs': [
+        'https://www.facebook.com/oregonallsaintschurch',
+        'https://www.instagram.com/oregonallsaintschurch/',
+    ],
 }
 
 BUILDING = {

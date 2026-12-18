@@ -39,6 +39,7 @@ STRINGS = {
     "Explore": "Explora",
     "New here": "Nuevo aquí",
     "Come and see": "Ven y ve",
+    "Follow": "Síguenos",
     "Our first service is January 24, 2027.": "Nuestro primer servicio es el 24 de enero de 2027.",
     "A daughter church of": "Una iglesia hija de",
     ", working on becoming a mission church of the": ", que trabaja para llegar a ser una iglesia misión de la",
@@ -684,6 +685,7 @@ KEEP = {
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
     "Gabriel Villase&ntilde;or", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
+    "Facebook", "Instagram", "YouTube",
 }
 
 # Whole pieces of a page that have to change together (word order differs, or a letter and its drawing change).
