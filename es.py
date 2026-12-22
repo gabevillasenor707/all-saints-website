@@ -497,6 +497,7 @@ STRINGS = {
     "Session": "Consistorio",
     "Sending Session members": "Miembros del Consistorio enviador",
     "Staff": "Personal",
+    "Staff &middot; Youth Ministry Director": "Personal · Director del ministerio de jóvenes",
     "Abel has been going to the youth group at JPC for seven years, and has found himself leading Bible studies, preaching at youth groups, and leading school clubs for the majority of those seven. Abel has taken classes at Pacific Bible College, and is currently pursuing a biblical education at Grand Canyon University, and has hopes of attending RTS for seminary in the future. Besides Bible studies with his small group and late night theology conversations, he also enjoys Disneyland vacations and surf trips with his friends.":
         "Abel ha asistido al grupo de jóvenes de JPC durante siete años, y durante la mayor parte de ellos ha dirigido estudios bíblicos, predicado en grupos de jóvenes y dirigido clubes escolares. Abel ha tomado clases en Pacific Bible College, actualmente cursa estudios bíblicos en Grand Canyon University y espera asistir en el futuro al seminario en RTS. Además de los estudios bíblicos con su grupo pequeño y las conversaciones de teología a altas horas de la noche, también disfruta de las vacaciones en Disneyland y de los viajes de surf con sus amigos.",
     "Staff &middot; Children&rsquo;s Ministry Director": "Personal · Directora del ministerio de niños",
