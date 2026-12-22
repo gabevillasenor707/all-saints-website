@@ -497,6 +497,8 @@ STRINGS = {
     "Session": "Consistorio",
     "Sending Session members": "Miembros del Consistorio enviador",
     "Staff": "Personal",
+    "Abel has been going to the youth group at JPC for seven years, and has found himself leading Bible studies, preaching at youth groups, and leading school clubs for the majority of those seven. Abel has taken classes at Pacific Bible College, and is currently pursuing a biblical education at Grand Canyon University, and has hopes of attending RTS for seminary in the future. Besides Bible studies with his small group and late night theology conversations, he also enjoys Disneyland vacations and surf trips with his friends.":
+        "Abel ha asistido al grupo de jóvenes de JPC durante siete años, y durante la mayor parte de ellos ha dirigido estudios bíblicos, predicado en grupos de jóvenes y dirigido clubes escolares. Abel ha tomado clases en Pacific Bible College, actualmente cursa estudios bíblicos en Grand Canyon University y espera asistir en el futuro al seminario en RTS. Además de los estudios bíblicos con su grupo pequeño y las conversaciones de teología a altas horas de la noche, también disfruta de las vacaciones en Disneyland y de los viajes de surf con sus amigos.",
     "Staff &middot; Children&rsquo;s Ministry Director": "Personal · Directora del ministerio de niños",
     "I have grown up in the Rogue Valley where I was first introduced to Jacksonville Presbyterian through its youth ministry. My involvement in the church grew over the years, leading me to serve as a Nursery Care Worker, where my passion for children&rsquo;s ministry flourished. I am so blessed to now serve as a Children&rsquo;s Ministry Director at All Saints Presbyterian, where I can help kids learn and grow in their faith, and deepen their understanding of the Lord.":
         "Crecí en el Valle del Rogue, donde conocí Jacksonville Presbyterian por medio de su ministerio de jóvenes. Mi participación en la iglesia creció con los años y me llevó a servir como cuidadora en la guardería, donde floreció mi pasión por el ministerio de niños. Es una gran bendición servir ahora como directora del ministerio de niños en All Saints Presbyterian, donde puedo ayudar a los niños a aprender y crecer en su fe, y a profundizar su comprensión del Señor.",
@@ -686,7 +688,7 @@ KEEP = {
     "All Saints Presbyterian | Jacksonville, Oregon", "All Saints Presbyterian", "Servicio en espa&ntilde;ol", "servicio en espa&ntilde;ol",
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
-    "Gabriel Villase&ntilde;or", "Rylee Rapp", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
+    "Gabriel Villase&ntilde;or", "Rylee Rapp", "Abel Swindler", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
     "Facebook", "Instagram", "YouTube",
 }
