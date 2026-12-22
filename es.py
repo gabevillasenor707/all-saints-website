@@ -497,6 +497,9 @@ STRINGS = {
     "Session": "Consistorio",
     "Sending Session members": "Miembros del Consistorio enviador",
     "Staff": "Personal",
+    "Staff &middot; Children&rsquo;s Ministry Director": "Personal · Directora del ministerio de niños",
+    "I have grown up in the Rogue Valley where I was first introduced to Jacksonville Presbyterian through its youth ministry. My involvement in the church grew over the years, leading me to serve as a Nursery Care Worker, where my passion for children&rsquo;s ministry flourished. I am so blessed to now serve as a Children&rsquo;s Ministry Director at All Saints Presbyterian, where I can help kids learn and grow in their faith, and deepen their understanding of the Lord.":
+        "Crecí en el Valle del Rogue, donde conocí Jacksonville Presbyterian por medio de su ministerio de jóvenes. Mi participación en la iglesia creció con los años y me llevó a servir como cuidadora en la guardería, donde floreció mi pasión por el ministerio de niños. Es una gran bendición servir ahora como directora del ministerio de niños en All Saints Presbyterian, donde puedo ayudar a los niños a aprender y crecer en su fe, y a profundizar su comprensión del Señor.",
     "Book of Church Order": "Libro de Orden de la Iglesia",
     "The church planter and the elders": "El plantador de iglesias y los ancianos",
     "Gabriel and his wife, Dchenin, grew up in California and moved to Oregon, where they found themselves attending Jacksonville Presbyterian Church, only to be called by God to share His love for His people and plant a bilingual church in the Rogue Valley. Gabriel is currently working on his MDiv from Reformed Theological Seminary and enjoys running ultramarathons and bow hunting for fun.":
@@ -683,7 +686,7 @@ KEEP = {
     "All Saints Presbyterian | Jacksonville, Oregon", "All Saints Presbyterian", "Servicio en espa&ntilde;ol", "servicio en espa&ntilde;ol",
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
-    "Gabriel Villase&ntilde;or", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
+    "Gabriel Villase&ntilde;or", "Rylee Rapp", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
     "Facebook", "Instagram", "YouTube",
 }
