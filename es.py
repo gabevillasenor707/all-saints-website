@@ -689,7 +689,7 @@ KEEP = {
     "All Saints Presbyterian | Jacksonville, Oregon", "All Saints Presbyterian", "Servicio en espa&ntilde;ol", "servicio en espa&ntilde;ol",
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
-    "Gabriel Villase&ntilde;or", "Rylee Rapp", "Abel Swindler", "gabriel@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
+    "Gabriel Villase&ntilde;or", "Rylee Rapp", "Abel Swindler", "gabriel@oregonallsaintschurch.org", "rylee@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
     "Facebook", "Instagram", "YouTube",
 }
