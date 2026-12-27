@@ -875,3 +875,10 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
   .head-cta .btn { padding: .5rem .8rem; font-size: .9375rem; }
 }
 @media (max-width: 23.5rem) { .head-cta .btn { padding: .5rem .6rem; font-size: .875rem; } }
+
+/* ----- Scripture references that open the passage in the Head in the Scripts reader ----- */
+.ref-link { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ref-link:hover { text-decoration-thickness: 2px; }
+
+/* ----- Footer: the member portal button under Plan your visit ----- */
+.foot-portal { display: flex; width: fit-content; margin-top: .75rem; white-space: nowrap; }

@@ -12,6 +12,7 @@ import re
 import shutil
 
 import es
+import study
 import schema
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -111,6 +112,7 @@ def render(name, layout, stamp, spanish=False):
     elif page == 'notfound':
         # The not-found page is shown at whatever address was mistyped, in any folder, so its links start from the top.
         html = html.replace('<head>', '<head>' + chr(10) + '<base href="/">', 1)
+    html = study.link_references(html, spanish)
     return page, url, html
 
 
@@ -146,6 +148,8 @@ def build():
     write(os.path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     write(os.path.join(OUT, 'CNAME'), 'oregonallsaintschurch.org\n')
     print('built %d pages in English and %d in Spanish into %s' % (len(pages), len(pages), OUT))
+    if study.unlinked:
+        print('\nScripture references left as plain text (book not listed in study.py): ' + ', '.join(sorted(set(study.unlinked))))
     if es.missing:
         # Not an error: the page is still built, with that sentence left in English until es.py has a line for it.
         print('\nSpanish wording missing for %d piece(s) of English (add them to STRINGS in es.py):' % len(set(es.missing)))

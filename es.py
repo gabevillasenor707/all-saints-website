@@ -528,6 +528,30 @@ STRINGS = {
         "El mismo plan dispuesto para imprimir por ambos lados, doblar y engrapar como un folleto de referencia y doce folletos de estudio.",
     "Open the print booklets": "Abrir los folletos para imprimir",
     "Required reading": "Lectura requerida",
+    "Study tools": "Herramientas de estudio",
+    "Stay connected": "Mantente en contacto",
+    "Share your information with us.": "Comparte tu información con nosotros.",
+    "Connect with us": "Conéctate",
+    "Give us your contact details through our member portal, where you will also find the church calendar, groups, and giving.":
+        "Danos tus datos de contacto por medio de nuestro portal de miembros, donde también encontrarás el calendario de la iglesia, los grupos y las ofrendas.",
+    "Open the member portal": "Abrir el portal de miembros",
+    "Bible study tools": "Herramientas de estudio bíblico",
+    "Bible reader": "Lector bíblico",
+    "Read Scripture, explore Greek and Hebrew, and consult historical commentaries for free.":
+        "Lee la Escritura, explora el griego y el hebreo, y consulta comentarios históricos gratis.",
+    "Open the Bible reader": "Abrir el lector bíblico",
+    "Biblical Greek": "Griego bíblico",
+    "36 open lessons covering the Greek alphabet, vowels, grammar, and guided reading. Free to use, with no account required.":
+        "36 lecciones abiertas que cubren el alfabeto griego, las vocales, la gramática y la lectura guiada. De uso gratuito, sin necesidad de cuenta.",
+    "Start Greek": "Comenzar griego",
+    "Biblical Hebrew": "Hebreo bíblico",
+    "36 open lessons covering the Hebrew alphabet, vowels, grammar, and guided reading. Free to use, with no account required.":
+        "36 lecciones abiertas que cubren el alfabeto hebreo, las vocales, la gramática y la lectura guiada. De uso gratuito, sin necesidad de cuenta.",
+    "Start Hebrew": "Comenzar hebreo",
+    "PCA ordination prep": "Preparación para la ordenación en la PCA",
+    "Free printable booklets with a 180-day plan for Bible content, Westminster study, and oral practice.":
+        "Cuadernillos gratuitos para imprimir, con un plan de 180 días de contenido bíblico, estudio de Westminster y práctica oral. (En inglés.)",
+    "Open the prep booklets": "Abrir los cuadernillos",
     "A One-Year Guide to Systematic Theology.": "Una guía de un año para la teología sistemática. En inglés.",
     "The Westminster Assembly": "La Asamblea de Westminster",
     "The Confession of Faith, the Larger and Shorter Catechism, the Sum of Saving Knowledge, the Directory for Public Worship, and other associated documents.":
@@ -689,7 +713,7 @@ KEEP = {
     "All Saints Presbyterian | Jacksonville, Oregon", "All Saints Presbyterian", "Servicio en espa&ntilde;ol", "servicio en espa&ntilde;ol",
     ", 9:00 a.m.", "405 E California St", "Jacksonville, OR 97530", "oregonallsaintschurch.org", "Jacksonville Presbyterian Church",
     "Servicio en espa&ntilde;ol 9:00 a.m.", "Servicio en espa&ntilde;ol, 9:00 a.m.", "405 E California St, Jacksonville", "405 E California Street.",
-    "Gabriel Villase&ntilde;or", "Rylee Rapp", "Abel Swindler", "gabriel@oregonallsaintschurch.org", "rylee@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
+    "Gabriel Villase&ntilde;or", "Rylee Rapp", "Head in the Scripts", "Abel Swindler", "gabriel@oregonallsaintschurch.org", "rylee@oregonallsaintschurch.org", "II", "III", "Jacksonville", "Phoenix", "Ashland", "Medford",
     "Table Rock Sentinel", "English", "Espa&ntilde;ol", "Kevin DeYoung", "Daily Doctrine", "The Westminster Confession", "Letra decorada P", "Letra decorada O",
     "Facebook", "Instagram", "YouTube",
 }
