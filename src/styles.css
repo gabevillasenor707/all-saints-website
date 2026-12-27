@@ -882,3 +882,12 @@ html.motion .fact.in .icon-tile::before { animation: tile-swing .9s cubic-bezier
 
 /* ----- Footer: the member portal button under Plan your visit ----- */
 .foot-portal { display: flex; width: fit-content; margin-top: .75rem; white-space: nowrap; }
+
+/* ----- Order of worship: with sixteen parts the open panel is narrower, so its text keeps inside it ----- */
+@media (min-width: 62.01rem) {
+  .spines.js .spine.open p { width: min(27rem, calc(100% - 2 * clamp(1.75rem, 3vw, 2.75rem))); }
+}
+@media (min-width: 62.01rem) {
+  .spines.js:not(.years) .spine:not(.open) button { padding-left: 0; align-items: center; }
+  .spines.js:not(.years) .spine:not(.open) .num { font-size: 1.125rem; }
+}
