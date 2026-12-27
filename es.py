@@ -552,6 +552,10 @@ STRINGS = {
     "Free printable booklets with a 180-day plan for Bible content, Westminster study, and oral practice.":
         "Cuadernillos gratuitos para imprimir, con un plan de 180 días de contenido bíblico, estudio de Westminster y práctica oral. (En inglés.)",
     "Open the prep booklets": "Abrir los cuadernillos",
+    "RTS class notes": "Apuntes de clases de RTS",
+    "Gabriel&rsquo;s notes from his classes at Reformed Theological Seminary, searchable by topic or Scripture passage: Biblical Hebrew, Personal Sanctification, Church History 1, and Pastoral &amp; Theological Studies.":
+        "Los apuntes de Gabriel de sus clases en Reformed Theological Seminary, con búsqueda por tema o pasaje bíblico: Hebreo Bíblico, Santificación Personal e Historia de la Iglesia 1.",
+    "Open the class notes": "Abrir los apuntes",
     "A One-Year Guide to Systematic Theology.": "Una guía de un año para la teología sistemática. En inglés.",
     "The Westminster Assembly": "La Asamblea de Westminster",
     "The Confession of Faith, the Larger and Shorter Catechism, the Sum of Saving Knowledge, the Directory for Public Worship, and other associated documents.":

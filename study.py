@@ -66,6 +66,6 @@ def link_references(html, spanish=False):
     html = _ALONE.sub(link, html)
     if spanish:
         # The study site has Spanish versions of these pages; the ordination prep page is English only.
-        for path in ('/learn-biblical-greek', '/learn-biblical-hebrew', '/study', '/'):
+        for path in ('/learn-biblical-greek', '/learn-biblical-hebrew', '/class-notes', '/study', '/'):
             html = html.replace('href="%s%s"' % (SITE, path), 'href="%s/es%s"' % (SITE, path.rstrip('/')))
     return html
