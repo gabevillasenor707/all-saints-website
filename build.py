@@ -94,6 +94,9 @@ def render(name, layout, stamp, spanish=False):
     html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
     if spanish:
         html = re.sub(r'[ \t]*' + re.escape(ONLY_OPEN) + '.*?' + re.escape(ONLY_CLOSE) + r'\n?', '', html, flags=re.S)
+        # A link inside a sentence keeps its words and loses only the link.
+        for target in ENGLISH_ONLY:
+            html = re.sub(r'<a\b[^>]*href="%s"[^>]*>(.*?)</a>' % re.escape(target), r'\1', html, flags=re.S)
     html = html.replace(ONLY_OPEN, '').replace(ONLY_CLOSE, '')
     html = html.replace('{{title}}', title).replace('{{page}}', page)
     html = html.replace('{{build}}', stamp)
