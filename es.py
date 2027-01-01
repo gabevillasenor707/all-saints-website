@@ -366,8 +366,8 @@ STRINGS = {
     "What happens at the Table?": "¿Qué sucede en la Mesa?",
     "The invitation": "La invitación",
     "Who may come to the Table?": "¿Quién puede venir a la Mesa?",
-    "Baptized Christians who trust in Christ alone for salvation.":
-        "Los cristianos bautizados que confían solo en Cristo para su salvación.",
+    "Baptized Christians who trust in Christ alone for salvation and are members in good standing of a church that preaches the gospel.":
+        "Los cristianos bautizados que confían solo en Cristo para su salvación y son miembros en plena comunión de una iglesia que predica el evangelio.",
     "We believe the Lord&rsquo;s Table is for Christians who confess Christ and have been baptized in the name of the Father, and of the Son, and of the Holy Spirit.":
         "Creemos que la Mesa del Señor es para los cristianos que confiesan a Cristo y han sido bautizados en el nombre del Padre, del Hijo y del Espíritu Santo.",
     "If you do not yet confess Christ, or have not been baptized, we invite you during the Lord&rsquo;s Table to pray to God, and to ask him to reveal himself to you by his ordinary means.":
@@ -378,8 +378,8 @@ STRINGS = {
     "Visitors": "Visitantes",
     "Why speak with an elder first?": "¿Por qué hablar primero con un anciano?",
     "If you are visiting and wish to receive, please speak with an elder before the service.": "Si nos visitas y deseas participar, por favor habla con un anciano antes del servicio.",
-    "It is a short, friendly greeting, not an examination. The elder asks whether you are baptized and trust in Christ.":
-        "Es un saludo breve y amable, no un examen. El anciano pregunta si estás bautizado y si confías en Cristo.",
+    "It is a short, friendly greeting, not an examination. The elder asks whether you are baptized, trust in Christ, and belong to a church.":
+        "Es un saludo breve y amable, no un examen. El anciano pregunta si estás bautizado, si confías en Cristo y si perteneces a una iglesia.",
     "The invitation is given aloud before the Supper, and a visitor who fits it may come. Speaking with an elder is asked for, not required.":
         "La invitación se da en voz alta antes de la Cena, y el visitante que cumpla con ella puede venir. Hablar con un anciano se pide, no se exige.",
     "Not yet": "Todavía no",
