@@ -368,6 +368,12 @@ STRINGS = {
     "Who may come to the Table?": "¿Quién puede venir a la Mesa?",
     "Baptized Christians who trust in Christ alone for salvation and are members in good standing of a church that preaches the gospel.":
         "Los cristianos bautizados que confían solo en Cristo para su salvación y son miembros en plena comunión de una iglesia que predica el evangelio.",
+    "We believe the Lord&rsquo;s Table is for Christians who confess Christ and have been baptized in the name of the Father, and of the Son, and of the Holy Spirit.":
+        "Creemos que la Mesa del Señor es para los cristianos que confiesan a Cristo y han sido bautizados en el nombre del Padre, del Hijo y del Espíritu Santo.",
+    "If you do not yet confess Christ, or have not been baptized, we invite you during the Lord&rsquo;s Table to pray to God, and to ask him to reveal himself to you by his ordinary means.":
+        "Si todavía no confiesas a Cristo, o no has sido bautizado, te invitamos, durante la Mesa del Señor, a orar a Dios y a pedirle que se revele a ti por sus medios ordinarios.",
+    "We invite you during the Lord&rsquo;s Table to pray to God, and to ask him to reveal himself to you by his ordinary means.":
+        "Te invitamos, durante la Mesa del Señor, a orar a Dios y a pedirle que se revele a ti por sus medios ordinarios.",
     "You need not be Presbyterian.": "No necesitas ser presbiteriano.",
     "Visitors": "Visitantes",
     "Why speak with an elder first?": "¿Por qué hablar primero con un anciano?",
