@@ -96,6 +96,7 @@ PAGES = {
     'beliefs':    {'type': 'WebPage',     'main': None,   'extra': []},
     'leadership': {'type': 'WebPage',     'main': PERSON, 'extra': [CHURCH_PLANTER]},
     'history':    {'type': 'WebPage',     'main': PLACE,  'extra': []},
+    'bibleyear':  {'type': 'CollectionPage', 'main': None, 'extra': []},
     'contact':    {'type': 'ContactPage', 'main': ORG,    'extra': []},
 }
 

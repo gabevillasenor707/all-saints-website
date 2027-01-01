@@ -29,8 +29,11 @@ PHOTOS = {
 }
 SITE = schema.SITE
 REPLAY = '<button type="button" id="replay">Replay opening</button>'
-NAV = ('visit', 'beliefs', 'about', 'contact', 'leadership', 'history', 'worship')
-ABOUT_GROUP = ('about', 'beliefs', 'leadership', 'history', 'worship')
+NAV = ('visit', 'beliefs', 'about', 'contact', 'leadership', 'history', 'worship', 'bibleyear')
+ABOUT_GROUP = ('about', 'beliefs', 'leadership', 'history', 'worship', 'bibleyear')
+# Pages with no Spanish twin. Links to them sit between these two markers, and are left out of the Spanish side.
+ENGLISH_ONLY = ('bible-in-a-year.html',)
+ONLY_OPEN, ONLY_CLOSE = '<!-- english only -->', '<!-- /english only -->'
 
 
 def read(path):
@@ -89,11 +92,14 @@ def render(name, layout, stamp, spanish=False):
         title, description = es.tr(title), es.tr(description)
     body = re.sub(r'[ \t]*<!--\s*ticker:\s*(.*?)\s*-->\n', lambda m: ticker(m, spanish), body)
     html = layout.replace('{{body}}', body[meta.end():].rstrip('\n'))
+    if spanish:
+        html = re.sub(r'[ \t]*' + re.escape(ONLY_OPEN) + '.*?' + re.escape(ONLY_CLOSE) + r'\n?', '', html, flags=re.S)
+    html = html.replace(ONLY_OPEN, '').replace(ONLY_CLOSE, '')
     html = html.replace('{{title}}', title).replace('{{page}}', page)
     html = html.replace('{{build}}', stamp)
     html = html.replace('{{canonical}}', url)
     # Tell search engines that each page has a twin in the other language.
-    twins = '' if page == 'notfound' else (
+    twins = '' if page == 'notfound' or name in ENGLISH_ONLY else (
         '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="es" href="%s">\n' % (english_url, spanish_url))
     html = html.replace('{{alternates}}', twins)
     html = html.replace('{{og-description}}', '<meta property="og:description" content="%s">\n' % description if description else '')
@@ -127,7 +133,8 @@ def build():
         write(os.path.join(OUT, name), html)
         if page != 'notfound':
             listed.append(url)
-    for name in pages:
+    spanish_pages = [n for n in pages if n not in ENGLISH_ONLY]
+    for name in spanish_pages:
         page, url, html = render(name, layout, stamp, spanish=True)
         write(os.path.join(OUT, SPANISH, addresses(name)[2]), html)
         if page != 'notfound':
@@ -147,7 +154,7 @@ def build():
           + ''.join('  <url><loc>%s</loc></url>\n' % u for u in listed) + '</urlset>\n')
     write(os.path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     write(os.path.join(OUT, 'CNAME'), 'oregonallsaintschurch.org\n')
-    print('built %d pages in English and %d in Spanish into %s' % (len(pages), len(pages), OUT))
+    print('built %d pages in English and %d in Spanish into %s' % (len(pages), len(spanish_pages), OUT))
     if study.unlinked:
         print('\nScripture references left as plain text (book not listed in study.py): ' + ', '.join(sorted(set(study.unlinked))))
     if es.missing:
